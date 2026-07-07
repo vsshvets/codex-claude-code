@@ -1,0 +1,16 @@
+# Never commit real fleet config or worker env — they carry the shared token
+codex-fleet.json
+fleet.env
+*.key
+*.pem
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/

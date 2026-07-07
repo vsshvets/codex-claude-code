@@ -1,0 +1,12 @@
+{
+  "default_mode": "full-auto",
+  "poll_interval": 6,
+  "default_timeout": 1800,
+  "servers": [
+    {
+      "name": "local-mac",
+      "url": "http://127.0.0.1:8787",
+      "token": "REPLACE_WITH_A_LONG_RANDOM_STRING_MATCHING_FLEET_TOKEN"
+    }
+  ]
+}

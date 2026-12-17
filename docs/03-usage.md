@@ -14,7 +14,7 @@ codex_servers {}
 codex_run {
   "task": "<full self-contained instruction>",
   "mode": "read-only",
-  "model": "gpt-5.5",
+  "model": "astra",
   "reasoning_effort": "high",
   "workspace": "/abs/path/to/a/repo"   // omit for an isolated scratch workspace
 }
@@ -47,7 +47,7 @@ recs = fleet.run_many(["task A", "task B", "task C"])   # fan out across the fle
 findings = fleet.review(                          # the cross-check path (see 04)
     artifact_path="/abs/artifact.md",
     workspace="/abs/workspace",
-    model="gpt-5.5", mode="read-only", reasoning_effort="xhigh",
+    model="astra", mode="read-only", reasoning_effort="xhigh",
 )
 ```
 
@@ -63,16 +63,15 @@ python3 ~/.claude/api_helpers/codex_fleet.py wait   local-mac <job_id>
 
 ## Models and tiers
 
-Model IDs are read from Codex's own model cache; verify against `~/.codex-openai/models_cache.json` before baking any string into automation.
+Pass a tier alias (`astra`, `sol`, `terra`, `luna`), never a dated id: the fleet resolves it through the model registry (`~/.claude/api_helpers/models_registry.json`), which the sentinel keeps on the newest model of each tier, so a call never goes stale. An old id (`gpt-5.5`, `gpt-5.6-sol`) also runs on the newest model of its tier; end an id with `!` to run it exactly.
 
 | Tier | Model + effort | Use for |
 |---|---|---|
-| **Cheap** | `gpt-5.4-mini`, `reasoning_effort=low` | Mechanical, low-stakes, parallel grunt: structural extraction, boilerplate from a template, format conversion of public data. |
-| **Top** | `gpt-5.5`, `reasoning_effort=xhigh` | Important/hard work — **and always the cross-check reviewer**. |
+| **Cheap** | `luna` (the newest small tier), `reasoning_effort=low` | Mechanical, low-stakes, parallel grunt: structural extraction, boilerplate from a template, format conversion of public data. |
+| **Top** | `astra` (the newest top tier), `reasoning_effort=xhigh` | Important/hard work — **and always the cross-check reviewer**. |
 
 Reasoning effort is `low | medium | high | xhigh` (threaded to `codex exec` as `-c model_reasoning_effort=<level>`).
 
-> **Plan note:** `gpt-5.5-pro` is **not** available on the Codex ChatGPT **Plus** plan — `codex exec` returns `400 invalid_request_error` for it. On Plus, the top tier is `gpt-5.5` at `xhigh`. `gpt-5.5-pro` requires the Codex **Pro** plan; switch the top-tier string to it only after upgrading.
 
 ## Sandbox modes
 

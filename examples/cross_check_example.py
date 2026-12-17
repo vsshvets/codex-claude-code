@@ -38,7 +38,7 @@ def cross_check(artifact_path: str) -> dict:
     rec = fleet.review(
         artifact_path=artifact_path,
         workspace=os.path.dirname(os.path.abspath(artifact_path)),
-        model="gpt-5.5",           # top tier — a reviewer is always top tier (G4)
+        model="astra",           # top tier — a reviewer is always top tier (G4)
         mode="read-only",          # a reviewer needs no writes
         reasoning_effort="xhigh",  # max depth
         rubric_extra="",           # optional task-specific focus

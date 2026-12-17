@@ -30,7 +30,7 @@ Claude invokes a cross-check when it assesses real value — it has standing aut
 | Role | Who | Does |
 |---|---|---|
 | **Author** | Whichever model produced the artifact (usually Claude) | Wrote the thing under review. |
-| **Cross-Critic** | The *other* vendor's **top** model (for Claude-authored work: Codex `gpt-5.5` at `xhigh`) | Runs the adversarial [reviewer spine](../reviewer-spine.md); emits structured findings only. |
+| **Cross-Critic** | The *other* vendor's **top** model (for Claude-authored work: Codex `astra`, the newest top tier, at `xhigh`) | Runs the adversarial [reviewer spine](../reviewer-spine.md); emits structured findings only. |
 | **Adjudicator** | **Claude, always** | Holds the context + goal, reconciles findings, meta-checks for what the critic missed, decides ACCEPT / REVISE / ESCALATE. |
 
 The reviewer is **always the top tier**. A cheap model checking a frontier model adds noise, not perspective.
@@ -48,7 +48,7 @@ The reviewer is **always the top tier**. A cheap model checking a frontier model
 findings = fleet.review(
     artifact_path="/abs/artifact.md",
     workspace="/abs/workspace",
-    model="gpt-5.5",            # top tier
+    model="astra",            # top tier
     mode="read-only",           # a reviewer needs no writes
     reasoning_effort="xhigh",   # max depth for the reviewer
     rubric_extra="optional task-specific focus",
